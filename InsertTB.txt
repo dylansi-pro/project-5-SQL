@@ -1,0 +1,33 @@
+INSERT INTO Matter (codemat, wording, coef) VALUES 
+('m01', 'Math', 2.0),
+('m02', 'English', 1.0),
+('m03', 'Sport', 1.0);
+
+
+INSERT INTO Student (numstud, name, firstname, dateofbirth, street, postalcod, city) VALUES 
+(1, 'Dupont', 'Timothé', '2000-09-01', '5 Rue Alexandre Dumas', '69000', 'Lille'),
+(2, 'Durand', 'Gilles', '1998-04-23', '28 Promenade Avignon', '93450', 'Neuilly'),
+(3, 'Martin', 'Nadia', '1999-01-15', '14 rue de la reine', '78235', 'Marseille'),
+(4, 'Hamada', 'Tadashi', '1999-05-14', '8 rue Kitsune', '75135', 'Tokyo'),
+(5, 'Martinez', 'Jorge', '2005-06-20', '8 rue des tapas', '75635', 'Madrid'),
+(6, 'Harington', 'Steve', '1995-03-29', '28 boulevard Churchill', '01282', 'Lyon'),
+(7, 'Lan', 'Dong Mei', '2005-02-12', '1 rue de Ren', '45256', 'Shanghai');
+
+INSERT INTO Test (numtest, testdate, place, codemat) VALUES 
+(1, '2014-02-15', 'Amphi A', 'm01'),
+(2, '2014-05-20', 'Salle 101', 'm01'),
+(3, '2014-06-10', 'Gymnase', 'm03'),
+(4, '2015-09-12', 'Amphi B', 'm02'),
+(5, '2015-11-20', 'Salle 202', 'm02');
+
+
+INSERT INTO Notation (numstud, numtest, score) VALUES 
+-- notes >= 10
+(1, 1, 15.5), (2, 1, 12.0), (3, 1, 20.0), (4, 1, 10.0), (5, 1, 11.0),
+(1, 2, 14.0), (2, 2, 13.5), (3, 2, 19.0), (4, 2, 20.0), (5, 2, 10.5),
+(1, 3, 12.0), (2, 3, 11.0), (3, 3, 14.0), (4, 3, 13.0), (5, 3, 10.0),
+(6, 4, 16.0), (7, 4, 15.0), (1, 4, 14.0), 
+-- notes < 10 (il en reste 12 à ajouter ici)
+(2, 4, 8.0), (3, 4, 7.5), (4, 4, 5.0), (5, 4, 9.0),
+(6, 5, 4.0), (7, 5, 3.5), (1, 5, 6.0), (2, 5, 2.0), 
+(3, 5, 9.5), (4, 5, 8.0), (5, 5, 5.5), (6, 1, 9.0);

@@ -1,0 +1,5 @@
+SELECT wording, (coef * 100) AS coefficient_pourcentage
+FROM Matter;
+
+SELECT SUM(coef) AS somme_totale_coefficients
+FROM Matter;

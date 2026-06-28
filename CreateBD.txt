@@ -1,0 +1,32 @@
+CREATE TABLE Matter (
+  codemat VARCHAR(10) PRIMARY KEY,
+  wording VARCHAR(100),
+  coef FLOAT
+ );
+ 
+CREATE TABLE Student (
+    numstud INT PRIMARY KEY,
+    name VARCHAR(50),
+    firstname VARCHAR(50),
+    dateofbirth DATE,
+    street VARCHAR(100),
+    postalcod VARCHAR(10),
+    city VARCHAR(50)
+);
+ 
+CREATE TABLE Test (
+    numtest INT PRIMARY KEY,
+    testdate DATE,
+    place VARCHAR(50),
+    codemat VARCHAR(10),
+    FOREIGN KEY (codemat) REFERENCES Matter(codemat)
+);
+
+CREATE TABLE Notation (
+    numstud INT,
+    numtest INT,
+    score FLOAT,
+    PRIMARY KEY (numstud, numtest),
+    FOREIGN KEY (numstud) REFERENCES Student(numstud),
+    FOREIGN KEY (numtest) REFERENCES Test(numtest)
+);

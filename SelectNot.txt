@@ -1,0 +1,61 @@
+-- Total des tests
+SELECT COUNT(numtest) AS somme_totale_test
+FROM Test;
+
+-- Scores avec noms et prénoms
+SELECT N.score, S.name, S.firstname
+FROM Notation N
+JOIN Student S ON N.numstud = S.numstud;
+
+-- Scores avec noms, prénoms et libellé de matière
+SELECT N.score, S.name, S.firstname, M.wording
+FROM Notation N
+JOIN Student S ON N.numstud = S.numstud
+JOIN Test T ON N.numtest = T.numtest
+JOIN Matter M ON T.codemat = M.codemat;
+
+-- Scores >= 10
+SELECT * FROM Notation WHERE score >= 10;
+
+-- Étudiants ayant eu au moins 20
+SELECT DISTINCT S.name, S.firstname
+FROM Student S
+JOIN Notation N ON S.numstud = N.numstud
+WHERE N.score = 20;
+
+-- Moyenne par étudiant
+SELECT S.name, S.firstname, AVG(N.score) AS moyenne
+FROM Student S
+JOIN Notation N ON S.numstud = N.numstud
+GROUP BY S.numstud;
+
+-- Tests entre le 01/01/2014 et le 30/06/2014
+SELECT * FROM Test 
+WHERE testdate BETWEEN '2014-01-01' AND '2014-06-30';
+
+-- Liste des tests avec le libellé de la matière
+SELECT T.numtest, T.testdate, T.place, M.wording
+FROM Test T
+JOIN Matter M ON T.codemat = M.codemat;
+
+-- Moyenne par étudiant, classée
+SELECT S.name, S.firstname, AVG(N.score) AS moyenne
+FROM Student S
+JOIN Notation N ON S.numstud = N.numstud
+GROUP BY S.numstud
+ORDER BY moyenne DESC;
+
+-- Moyenne par matière
+SELECT M.wording, AVG(N.score) AS moyenne
+FROM Matter M
+JOIN Test T ON M.codemat = T.codemat
+JOIN Notation N ON T.numtest = N.numtest
+GROUP BY M.codemat
+HAVING COUNT(DISTINCT T.numtest) > 1;
+
+-- Moyenne par test (pour ceux avec < 6 étudiants)
+SELECT T.numtest, AVG(N.score) AS moyenne
+FROM Test T
+JOIN Notation N ON T.numtest = N.numtest
+GROUP BY T.numtest
+HAVING COUNT(N.numstud) < 6;
